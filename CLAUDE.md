@@ -8,6 +8,18 @@ Software project, developed with the **Software Project Team** (software-project
 Requests in this repo route through the team orchestrator: invoke `Skill(skill: "software-project")` and let it delegate to specialists. Its scope: full-stack product development team covering requirements, architecture, UX, development planning, QA, marketing, sales, and legal. A question that asks for a decision or a recommendation in any of those areas goes to the team too, even when every fact is in the request and the answer looks obvious. Do not answer it yourself, and do not call specialist agents directly unless the user names one. The one exception: a code change the user has already specified on an established codebase (a bug fix, a small edit) can be handled inline.
 
 The agents and skills under `.claude/` are **generated** from `/Users/nickd/Workspaces/AgentArchitect` — never edit them here. To change an agent: edit its source in the factory, then run `aa sync /Users/nickd/Workspaces/lora-ramp-tide-sensor`.
+
+## Save to the wiki as you go (every session)
+
+Any session can end without `/wrap`: a phone or cloud session dies, a desktop window gets closed, a session is archived and forgotten. So in every session, desktop included, don't wait for the end. When a **real decision point** comes (Nick decides something, a deliverable is built or committed, a fact worth keeping is settled), drop a short note into the wiki's intake.
+
+- **Keep it cheap.** Write only at real decision points, not after every turn, and never as a running transcript. One note per session per day: create it at the first decision and append a bullet or two at later ones. Skip it entirely for chit-chat, quick lookups, and sessions with nothing decided.
+- **File:** `${WIKI_REPO:-$HOME/Workspaces/wiki}/raw/session-note-<short-topic>-<YYYY-MM-DD>.md`. Add new files only; never edit a wiki page.
+- **Frontmatter:** `title`, `type: raw-capture`, `status: pending-ingest`, `date`, `source: Claude Code <desktop | cloud | phone via Remote Control> session in <repo or folder>`, `tags: [session-note]`.
+- **Body:** a few bullets each under "What Nick asked", "Nick's decisions" (his words), "Built" (commits, paths) and "Open".
+- **Never** write passwords, tokens, keys or account numbers into the note.
+- **Save it for real:** commit and push just that file each time you write it: `W="${WIKI_REPO:-$HOME/Workspaces/wiki}"; git -C "$W" add raw/<file> && git -C "$W" commit -m "raw: session note <topic>" && git -C "$W" pull --rebase && git -C "$W" push`. If `pull --rebase` refuses because of other uncommitted work in the wiki, push without it when you are not behind, and otherwise leave the commit local and say so. In a cloud sandbox, run `bash scripts/bootstrap-cloud.sh` first if the wiki is not cloned; an unpushed note dies with the sandbox. If the wiki cannot be written, show Nick the note text and say it was not saved.
+- **`/wrap` supersedes the notes.** When the session runs `/wrap`, the wrap skill marks its session notes `status: superseded` and names them in the session log, so the ingest uses the log and skips the notes. Without a `/wrap`, the nightly ingest files the notes as lower-confidence.
 <!-- AA:ROUTING:END -->
 
 ## Project layout
